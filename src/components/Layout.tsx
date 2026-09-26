@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 import { CustomCursor } from '@/components/CustomCursor'
+import { FallingPixels } from '@/components/FallingPixels'
 import { NavIndex } from '@/components/NavIndex'
 import { ScrollToTop } from '@/components/ScrollToTop'
 
@@ -9,10 +10,11 @@ export function Layout() {
 
   return (
     <>
+      <FallingPixels />
       <CustomCursor />
       <ScrollToTop />
       <NavIndex />
-      <main id="main-content">
+      <main id="main-content" className="relative z-10">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
